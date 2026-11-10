@@ -781,7 +781,7 @@
         "uuid": "c7bb62b6-932f-49c1-a356-0286e905fc0a"
       }
     ],
-    "used_designators": "#G1-4,#PWR1-72,C1-33,CR1-2,Ccomp1,Cin1,Cout1-3,Coutx1,Cres1,Css1,Cvin1,D1-12,H1-8,IC1,J1-7,L1-3,NT1-2,Q1-7,R1-33,Rcomp1,Rfbb1,Rfbt1,Rsense1,Rslope1,Rt1,Ruvb1,Ruvt1,Rvin1,SW1-2,TP1-41,U1-10,X1",
+    "used_designators": "#G1-4,#PWR1-72,C1-33,CR1-2,Ccomp1,Cin1,Cout1-3,Coutx1,Cres1,Css1,Cvin1,D1-12,H1-8,IC1,J1-12,L1-4,NT1-2,Q1-7,R1-33,Rcomp1,Rfbb1,Rfbt1,Rsense1,Rslope1,Rt1,Ruvb1,Ruvt1,Rvin1,SW1-2,TP1-41,U1-10,X1",
     "variants": []
   },
   "sheets": [

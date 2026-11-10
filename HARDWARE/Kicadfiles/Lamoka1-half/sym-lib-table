@@ -23,4 +23,5 @@
 	(lib (name "2026-07-07_01-04-34") (type "KiCad") (uri "${KIPRJMOD}/Lamoka1-half_Parts.kicad_sym") (options "") (descr ""))
 	(lib (name "2026-07-07_19-38-11") (type "KiCad") (uri "${KIPRJMOD}/Lamoka1-half_Parts.kicad_sym") (options "") (descr ""))
 	(lib (name "2026-09-13_21-28-35") (type "KiCad") (uri "${KIPRJMOD}/Lamoka1-half_Parts.kicad_sym") (options "") (descr ""))
+	(lib (name "1733570") (type "KiCad") (uri "${KIPRJMOD}/components/1733570.kicad_sym") (options "") (descr ""))
 )

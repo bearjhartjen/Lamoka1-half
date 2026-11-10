@@ -1,4 +1,4 @@
-ERC report (2026-10-29T19:00:42, Encoding UTF8)
+ERC report (2026-11-08T22:10:41, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
@@ -18,10 +18,14 @@ Report includes: Errors, Warnings
 ***** Sheet /Control-Section/
 
 ***** Sheet /Inversion-Section/
+[same_local_global_label]: Local and global labels have same name
+    ; warning
+    @(5100 mils, 2550 mils): Symbol #PWR051 Pin 1 [Power input, Line]
+    @(9850 mils, 2150 mils): Label 'GND'
 
 ***** Sheet /User-Interface-Section/
 
- ** ERC messages: 4  Errors 0  Warnings 4
+ ** ERC messages: 5  Errors 0  Warnings 5
 
  ** Ignored checks:
     - Global label only appears once in the schematic

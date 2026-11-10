@@ -1,8 +1,247 @@
 ** Drc report for Lamoka1-half.kicad_pcb **
-** Created on 2026-10-29T19:00:58 **
+** Created on 2026-11-08T22:11:01 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 7 DRC violations **
+** Found 67 DRC violations **
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 124.8224 mm): Track [GND] on B.Cu, length 2.0298 mm
+    @(138.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 124.8224 mm): Track [GND] on B.Cu, length 2.0298 mm
+    @(138.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(141.7276 mm, 121.1676 mm): Track [GND] on B.Cu, length 2.4652 mm
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(141.7276 mm, 121.1676 mm): Track [GND] on B.Cu, length 2.4652 mm
+    @(139.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(139.2624 mm, 121.1676 mm): Track [GND] on B.Cu, length 0.5442 mm
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(137.2676 mm, 120.5176 mm): Track [GND] on B.Cu, length 0.9933 mm
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(139.2026 mm, 122.4676 mm): Track [GND] on B.Cu, length 0.4596 mm
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(141.7276 mm, 122.4676 mm): Track [GND] on B.Cu, length 2.5250 mm
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(141.7276 mm, 122.4676 mm): Track [GND] on B.Cu, length 2.5250 mm
+    @(139.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 121.5524 mm): Track [GND] on B.Cu, length 1.2402 mm
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 121.5524 mm): Track [GND] on B.Cu, length 1.2402 mm
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(137.9700 mm, 121.2200 mm): Track [GND] on B.Cu, length 0.0800 mm
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+    @(166.6476 mm, 102.3176 mm): PTH pad 3 [/BLUE] of Q3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(181.1700 mm, 119.1400 mm): Footprint C34
+    @(180.7576 mm, 113.7714 mm): Footprint U5
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(164.9500 mm, 102.6600 mm): Track [/BLUE] on F.Cu, length 1.6800 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(164.6900 mm, 103.2400 mm): Track [/BLUE] on F.Cu, length 0.6200 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(168.1800 mm, 102.7400 mm): Track [/BLUE] on F.Cu, length 0.6400 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[tracks_crossing]: Tracks crossing
+    Rule: netclass 'Default'; error
+    @(163.3700 mm, 102.9100 mm): Track [/BLUE] on F.Cu, length 0.7400 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[tracks_crossing]: Tracks crossing
+    Rule: netclass 'Default'; error
+    @(162.6400 mm, 103.2000 mm): Track [/BLUE] on F.Cu, length 0.7212 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(162.6400 mm, 115.1600 mm): Track [/BLUE] on F.Cu, length 11.9600 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(164.4000 mm, 103.5400 mm): Track [/BLUE] on F.Cu, length 10.6900 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(166.6476 mm, 102.3176 mm): Track [/BLUE] on F.Cu, length 0.0849 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(166.6300 mm, 102.3300 mm): Track [/BLUE] on F.Cu, length 0.5657 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /BLUE and /Control-Section/5V)
+    Local override; error
+    @(165.6200 mm, 102.9300 mm): Track [/BLUE] on F.Cu, length 3.0100 mm
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+[shorting_items]: Items shorting two nets (nets /Control-Section/5V and /BLUE)
+    Local override; error
+    @(160.2325 mm, 102.9676 mm): Track [/Control-Section/5V] on F.Cu, length 7.2378 mm
+    @(166.6476 mm, 102.3176 mm): PTH pad 3 [/BLUE] of Q3
+[shorting_items]: Items shorting two nets (nets <no net> and GND)
+    Local override; error
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+    @(137.9700 mm, 121.2200 mm): Track [GND] on B.Cu, length 0.0800 mm
+[shorting_items]: Items shorting two nets (nets <no net> and GND)
+    Local override; error
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+    @(138.8776 mm, 121.5524 mm): Track [GND] on B.Cu, length 1.2402 mm
+[shorting_items]: Items shorting two nets (nets GND and <no net>)
+    Local override; error
+    @(137.2676 mm, 120.5176 mm): Track [GND] on B.Cu, length 0.9933 mm
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[shorting_items]: Items shorting two nets (nets GND and <no net>)
+    Local override; error
+    @(139.2026 mm, 122.4676 mm): Track [GND] on B.Cu, length 0.4596 mm
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[shorting_items]: Items shorting two nets (nets GND and <no net>)
+    Local override; error
+    @(141.7276 mm, 122.4676 mm): Track [GND] on B.Cu, length 2.5250 mm
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[shorting_items]: Items shorting two nets (nets <no net> and GND)
+    Local override; error
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+    @(139.2624 mm, 121.1676 mm): Track [GND] on B.Cu, length 0.5442 mm
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.0798 mm)
+    Rule: netclass 'Default'; error
+    @(138.6300 mm, 125.0700 mm): Track [GND] on B.Cu, length 0.3502 mm
+    @(138.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[shorting_items]: Items shorting two nets (nets GND and <no net>)
+    Local override; error
+    @(138.8776 mm, 124.8224 mm): Track [GND] on B.Cu, length 2.0298 mm
+    @(138.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[shorting_items]: Items shorting two nets (nets GND and <no net>)
+    Local override; error
+    @(141.7276 mm, 121.1676 mm): Track [GND] on B.Cu, length 2.4652 mm
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.3500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(137.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.3500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 1.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 1.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(138.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 123.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 124.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+    @(139.8776 mm, 121.2926 mm): PTH pad V [<no net>] of U4
+[clearance]: Clearance violation (netclass 'Default' clearance 0.1800 mm; actual 0.2500 mm)
+    Rule: netclass 'Default'; error
+    @(139.8776 mm, 122.2926 mm): PTH pad V [<no net>] of U4
+    @(138.8776 mm, 122.7926 mm): Pad 21 [GND] of U4 on B.Cu
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(117.8500 mm, 115.9000 mm): Polygon of U2 on B.Silkscreen
+    @(117.1400 mm, 116.3350 mm): Segment of C13 on B.Silkscreen
+[lib_footprint_mismatch]: Footprint 'QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm' does not match copy in library 'Package_DFN_QFN'
+    Local override; warning
+    @(132.2376 mm, 86.7176 mm): Footprint U1
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(98.6744 mm, 47.8330 mm): Rectangle on Edge.Cuts
@@ -27,51 +266,13 @@
     Local override; warning
     @(130.0100 mm, 84.4800 mm): Zone '1v1_1' [/Control-Section/1V1] on F.Cu and B.Cu, priority 2
 
-** Found 0 unconnected pads **
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(152.8576 mm, 102.9476 mm): Track [/Control-Section/5V] on F.Cu, length 0.3600 mm
+    @(160.0176 mm, 101.0876 mm): Track [/Control-Section/5V] on F.Cu, length 1.8200 mm
 
-** Found 14 Footprint errors **
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
-    Local override; warning
-    @(103.2800 mm, 100.9600 mm): Footprint J4
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
-    Local override; warning
-    @(103.2800 mm, 105.5100 mm): Footprint J6
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(137.8776 mm, 121.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(137.8776 mm, 122.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(137.8776 mm, 123.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(137.8776 mm, 124.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(138.8776 mm, 121.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(138.8776 mm, 122.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(138.8776 mm, 123.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(138.8776 mm, 124.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(139.8776 mm, 121.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(139.8776 mm, 122.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(139.8776 mm, 123.2926 mm): PTH pad V [GND] of U4
-[net_conflict]: No corresponding pin found in schematic
-    Local override; warning
-    @(139.8776 mm, 124.2926 mm): PTH pad V [GND] of U4
+** Found 0 Footprint errors **
 
 ** Ignored checks **
     - Footprint has no courtyard defined
