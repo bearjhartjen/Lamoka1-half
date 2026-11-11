@@ -1,7 +1,81 @@
-ERC report (2026-11-08T22:10:41, Encoding UTF8)
+ERC report (2026-11-11T09:01:07, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(5750 mils, 950 mils): Symbol J12 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Power input are connected
+    ; warning
+    @(5750 mils, 950 mils): Symbol J12 Pin 1 [1, Unspecified, Line]
+    @(5650 mils, 900 mils): Symbol #PWR046 Pin 1 [Power input, Line]
+[pin_to_pin]: Pins of type Unspecified and Passive are connected
+    ; warning
+    @(5750 mils, 1050 mils): Symbol J12 Pin 2 [2, Unspecified, Line]
+    @(3800 mils, 2250 mils): Symbol J4 Pin 1 [Pin_1, Passive, Line]
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(9000 mils, 1050 mils): Symbol J8 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9000 mils, 1050 mils): Symbol J8 Pin 1 [1, Unspecified, Line]
+    @(9000 mils, 1150 mils): Symbol J8 Pin 2 [2, Unspecified, Line]
+[multiple_net_names]: Both BLUE and VIOLET are attached to the same items; BLUE will be used in the netlist
+    ; warning
+    @(9000 mils, 1050 mils): Label 'BLUE'
+    @(9000 mils, 1150 mils): Label 'VIOLET'
+[pin_to_pin]: Pins of type Unspecified and Input are connected
+    ; warning
+    @(9000 mils, 1150 mils): Symbol J8 Pin 2 [2, Unspecified, Line]
+    @(12050 mils, 3100 mils): Symbol U5 Pin 11 [HS, Input, Line]
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(9000 mils, 1400 mils): Symbol J9 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9000 mils, 1400 mils): Symbol J9 Pin 1 [1, Unspecified, Line]
+    @(9000 mils, 1500 mils): Symbol J9 Pin 2 [2, Unspecified, Line]
+[multiple_net_names]: Both BROWN and GRAY are attached to the same items; BROWN will be used in the netlist
+    ; warning
+    @(9000 mils, 1400 mils): Label 'BROWN'
+    @(9000 mils, 1500 mils): Label 'GRAY'
+[pin_to_pin]: Pins of type Unspecified and Input are connected
+    ; warning
+    @(9000 mils, 1500 mils): Symbol J9 Pin 2 [2, Unspecified, Line]
+    @(12050 mils, 4400 mils): Symbol U6 Pin 11 [HS, Input, Line]
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(9000 mils, 1750 mils): Symbol J10 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9000 mils, 1750 mils): Symbol J10 Pin 1 [1, Unspecified, Line]
+    @(9000 mils, 1850 mils): Symbol J10 Pin 2 [2, Unspecified, Line]
+[multiple_net_names]: Both BLACK and ORANGE are attached to the same items; BLACK will be used in the netlist
+    ; warning
+    @(9000 mils, 1750 mils): Label 'BLACK'
+    @(9000 mils, 1850 mils): Label 'ORANGE'
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(9000 mils, 2100 mils): Symbol J11 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9000 mils, 2100 mils): Symbol J11 Pin 1 [1, Unspecified, Line]
+    @(9000 mils, 2200 mils): Symbol J11 Pin 2 [2, Unspecified, Line]
+[multiple_net_names]: Both RED and YELLOW are attached to the same items; RED will be used in the netlist
+    ; warning
+    @(9000 mils, 2100 mils): Label 'RED'
+    @(9000 mils, 2200 mils): Label 'YELLOW'
+[footprint_link_issues]: The current configuration does not include the footprint library ''
+    ; warning
+    @(9550 mils, 3050 mils): Symbol J7 [1733570]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9550 mils, 3050 mils): Symbol J7 Pin 1 [1, Unspecified, Line]
+    @(9000 mils, 1850 mils): Symbol J10 Pin 2 [2, Unspecified, Line]
+[pin_to_pin]: Pins of type Unspecified and Unspecified are connected
+    ; warning
+    @(9550 mils, 3150 mils): Symbol J7 Pin 2 [2, Unspecified, Line]
+    @(9000 mils, 2200 mils): Symbol J11 Pin 2 [2, Unspecified, Line]
 [lib_symbol_issues]: The symbol library 'Flamingo&Cactus-logo' was not found at '/home/bearjoshuahartjen/Documents/Lamoka1-project/Images/Flamingo&Cactus-logo.kicad_sym'
     ; warning
     @(11000 mils, 6900 mils): Symbol #G1 [LOGO]
@@ -25,7 +99,7 @@ Report includes: Errors, Warnings
 
 ***** Sheet /User-Interface-Section/
 
- ** ERC messages: 5  Errors 0  Warnings 5
+ ** ERC messages: 25  Errors 0  Warnings 25
 
  ** Ignored checks:
     - Global label only appears once in the schematic
