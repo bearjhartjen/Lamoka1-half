@@ -49,30 +49,31 @@ The default operating values are:
 * **Brightness:** 6
 * **Speed:** 100
 * **Frame interval:** 16 ms
-* **Menu timeout:** 16 seconds
+* **Menu timeout:** 16 seconds for the timed menus (the Inverter portal is not timed)
 * **Minimum brightness:** 6
 
 ### One-Button Interface
 
 The entire user interface is controlled through the single button on GPIO 0, using
-`INPUT_PULLUP`. V1.9 measures press length and timing, recognising five gestures:
+`INPUT_PULLUP`. V1.9 uses the proven V1.8 two-gesture model; one physical press
+can never produce both events:
 
-* **Tap** — a short press
-* **Double tap** — two taps within 380 ms
-* **Hold** — approximately 550 ms
-* **Long hold** — approximately 1200 ms
-* **Very long hold** — approximately 2800 ms
+* **Tap** — a short press, 30 ms up to just under 500 ms, emitted once after a
+  debounced release
+* **Hold** — 500 ms or longer, emitted once at the 500 ms threshold (or on
+  release if the threshold was crossed during the release debounce)
 
-Button input has a **28 ms debounce period**. A tap behaves slightly differently
-depending on whether the user is already inside a menu: outside a menu the firmware
-waits to see whether it becomes a double tap; inside a menu it is returned immediately
-as a selection gesture.
+Button input has a **25 ms debounce period**. A button held during power-up or
+during wake from shutdown is ignored until it is released, so it cannot create a
+phantom menu or hold event. There is no double-tap, long-hold or very-long-hold
+gesture anywhere in the firmware.
 
 ### User Interface State Machine
 
 V1.9 is organised around eight UI states:
 
-* **Mode** — status display (the only lighting mode fitted)
+* **Mode** — the active lighting mode (Status, or the 5V-only Fireplace,
+  Lightsaber and Rainbow)
 * **Main Menu**
 * **Settings Menu**
 * **Brightness**
@@ -106,16 +107,19 @@ colour in D1–D3 order:
 Positions 0–3 use the cactus-green menu colour and Settings is blue.
 The selected position is displayed in steady **hot pink** — no pulse, no hue
 variation. (The DEV-Brain cursor was seen drifting toward near-white, which
-reads as a system bug; on this board selection must never look like a fault.) A tap moves forward, a double tap moves backward, a hold selects, and a
-long hold returns to the default idle state. Neither menu needs scrolling on five LEDs
-window scrolls so the cursor is always visible.
+reads as a system bug; on this board selection must never look like a fault.)
+**Tap moves forward, hold selects.** The three-item inverter menu uses D1–D3
+only; D4/D5 stay dark. The five-item 5V menu fills all five LEDs. The six-item
+Settings menu uses a sliding window so the hot-pink cursor is always visible
+on the five LEDs.
 
 ### Default Status Mode
 
 The default idle display is a **blue bouncing ball** moving across the five LEDs,
 with two trailing LEDs for a short blue trail. The movement rate is affected by the
 global speed setting. Status mode is selected automatically at startup and on return
-from shutdown, menu timeout, or the appropriate long-hold action.
+from shutdown or a menu timeout. A **tap in Status opens the home menu** (Status
+has no effect of its own); a hold opens it from any mode.
 
 ### Inverter Portal (new in V1.9)
 
@@ -126,8 +130,8 @@ the five LEDs and is the only place the bridge can be armed or disarmed:
 * **No sensors** (ADS7128 not responding) — amber dot on LED 0.
 * **Disarmed** — dim blue standby dot on LED 0.
 * **Waiting for bus** (armed, 21.75 V bus not yet valid) — amber pulse on LED 0.
-* **Starting** (soft-start ramp) — green bar growing left to right, tracking the
-  bus voltage.
+* **Starting** (soft-start ramp) — green bar growing left to right with the
+  **estimated output**, not the bus (the LM5122 has already brought the bus up).
 * **Running** — green bar whose height tracks the output regulation (0–120 V RMS).
 * **Armed, input rail invalid** — dim amber on LED 0.
 
@@ -135,16 +139,18 @@ Gestures in the Inverter portal:
 
 * **Hold** — if a fault is latched, clear it (over-faults are refused); otherwise
   arm (sensors required, inverter mode only) or disarm.
-* **Double tap** — clear a non-over fault.
-* **Long hold** — disarm, then return to the home menu (cursor stays on Inverter).
-* **Tap** — no action (status display only). The portal is treated as a non-menu
-  for gesture synthesis, so a tap here is delayed by the 380 ms double-tap window;
-  this is what produces the double-tap fault clear.
+* **Tap** — leave the portal and return to the home menu. Leaving always disarms
+  the bridge first, so there is no way to walk away from a live bridge.
+
+The portal is deliberately **not a timed menu**. It does not inherit the 16 s
+menu timeout, so an armed inverter keeps running while the portal is displayed.
+This is why leaving is an explicit tap (which disarms) rather than a timeout.
 
 The bridge is **never energised without an explicit arm action**. A valid voltage
 reading is not treated as permission to switch. Idle means disarmed: leaving the
-portal, the menu timeout, sleep mode and BOOTSEL entry all disarm the bridge
-before acting. The only exception is a latched fault, where the state stays
+portal, sleep mode and BOOTSEL entry all disarm the bridge before acting; the
+menu timeout applies only to the timed menus, which are entered with the bridge
+already disarmed. The only exception is a latched fault, where the state stays
 `FAULT` until it is cleared or the MCU is reset.
 
 ### Power modes (5V vs inverter)
@@ -159,11 +165,11 @@ modes are replaced by the Inverter portal.
 The flip has hysteresis. Entering inverter mode needs 10.0 V or more on a fresh
 AIN0 sample. Leaving it needs AIN0 below 9.0 V, or no AIN0 reading for 0.5 s
 (`RAIL_MODE_STALE_US`). The 0.5 s bound is looser than the 50 ms sensor limit on
-purpose: a loop stall such as the 120 ms very-long-hold flash cannot flip the
-mode. At boot, before the first sweep, the board is in 5V mode, which is the
-safe side. Either flip disarms the bridge and returns to idle, because the home
-menu has a different item count per mode and no cursor survives it. A flip
-while asleep changes the mode but does not wake the board.
+purpose: a loop stall such as a shutdown pass, a menu transition or an ADS7128
+probe cannot flip the mode. At boot, before the first sweep, the board is in 5V
+mode, which is the safe side. Either flip disarms the bridge and returns to idle,
+because the home menu has a different item count per mode and no cursor survives
+it. A flip while asleep changes the mode but does not wake the board.
 
 A battery removed or drained below 9.0 V is not a fault: the bridge disarms and
 nothing latches, so re-inserting the battery needs no fault clear. A sag that
@@ -177,11 +183,12 @@ Inverter portal is unreachable there. The one-second serial report carries
 ### Lighting modes (5V mode only)
 
 Fireplace, Lightsaber and Rainbow behave as in V1.8, scaled to five LEDs:
-a 5-element heat model with flares, a hue-guaranteed-different blade with
-patterns and clash, and `fill_rainbow()` with ten tap-cycled speeds. They are
-only offered while no battery is on the input rail; a battery replaces them with
-the Inverter portal. As in V1.8, the fire's source stays off the top LED, which
-is reserved for sparks: the source and the fire's targets both stay on LEDs 1-3.
+a 5-element heat model with flares, a hue-guaranteed-different blade with its
+patterns, and `fill_rainbow()` with ten tap-cycled speeds. They are only offered
+while no battery is on the input rail; a battery replaces them with the Inverter
+portal. As in V1.8, the fire's source stays off the top LED, which is reserved
+for sparks: the source and the fire's targets both stay on LEDs 1-3. The saber
+now uses all five LEDs including the tip.
 
 ### Games
 
@@ -196,49 +203,58 @@ Six positions: Back, Brightness, Speed, Info, BOOTSEL, Shutdown — same as V1.8
 
 Ten predefined levels: `6, 12, 20, 30, 42, 56, 72, 88, 106, 125`. The current level
 is shown as a 5-LED bar (two levels per LED: hot pink up to the selected level,
-cactus green above). Tap moves up, double tap moves down. Hard minimum brightness of
-**6**.
+cactus green above). **Tap moves up through the ten levels (wrapping from 9 back
+to 0); hold returns to Settings.** Hard minimum brightness of **6**.
 
 ### Speed Control
 
 Ten predefined values: `40, 55, 70, 85, 100, 120, 145, 170, 200, 240`, shown on the
-same 5-LED bar. Tap moves up, double tap moves down.
+same 5-LED bar. **Tap moves up (wrapping); hold returns to Settings.**
 
 ### Information Screen
 
 Three pages (all-LED cactus with LED 0 hot pink; an animated count of lit LEDs based
-on the seconds counter; all-LED cactus). Tap advances, double tap goes back, hold
-returns to the Settings menu. It does not clear a fault — that is done from the
-Inverter portal.
+on the seconds counter; all-LED cactus). **Tap advances; hold returns** to the
+Settings menu. It does not clear a fault — that is done from the Inverter portal.
 
 ### Entropy and Randomness
 
 V1.9 uses the RP2354A's hardware TRNG (`get_rand_64()`); the TMP235 analog
 channels are temperature sensors, not entropy sources. An `EntropyService`
-mixes the hardware value with `micros()` (300 mixing operations at init,
-updated every loop) and provides 32-bit, 8-bit, ranged and boolean values.
+mixes the hardware value with `micros()` (300 mixing operations at init) and
+provides 32-bit, 8-bit, ranged and boolean values.
 
 Entropy stays in the 5V lighting modes only — fireplace flames, lightsaber
-hue and flicker, rainbow start hue. It never touches selection (the cursor is
-a fixed hot pink) and never touches the power stage: no protection threshold,
-trip, measurement or modulation value reads the entropy service.
+hue and flicker, rainbow start hue. The service is updated every loop in 5V
+mode and deliberately **not updated in inverter mode**, where nothing consumes
+it and the loop has a 20 kHz bridge and a millisecond-scale ADC sweep to
+service. It never touches selection (the cursor is a fixed hot pink) and never
+touches the power stage: no protection threshold, trip, measurement or
+modulation value reads the entropy service.
 
 ### Menu Timeout
 
-**16 seconds** of inactivity returns the interface to the default blue Status mode,
-resetting the main mode and cursor.
+**16 seconds** of inactivity in a timed menu (Main, Settings, Brightness, Speed
+or Info) returns the interface to the default blue Status mode, resetting the
+main mode and cursor. The Inverter portal is **not** a timed menu: it does not
+time out, so an armed inverter keeps running. A tap leaves the portal (and
+disarms); the timed menus still return to Status on their own.
 
-### Very-Long-Hold Function
+### No Very-Long-Hold
 
-A 2.8 s hold disarms the bridge first, then fills all five LEDs with hot pink for
-120 ms and forces the interface back to the default Status mode.
+There is no very-long-hold gesture in V1.9. The V1.8 two-gesture model has only
+tap and hold; one press cannot produce two events. To stop the inverter, hold
+in the portal (it toggles arm/disarm), or tap out of the portal (which disarms).
+To blank the unit, use **Settings → Shutdown**.
 
 ### Shutdown Mode
 
 Software sleep: LEDs cleared, brightness zero, wait for button release, then wake on
-a 1.5 s hold, restoring brightness and Status mode. The bridge is disarmed on entry. The loop is not throttled while asleep, so the
-input sensors keep sweeping and a battery arriving during sleep is noticed; the
-power mode changes, but only the 1.5 s hold wakes the board.
+a **500 ms hold**, restoring brightness and Status mode. The bridge is disarmed on
+entry. The button service is re-armed during the wake press so the same press
+cannot also open the menu or fire a hold. The loop is not throttled while asleep, so
+the input sensors keep sweeping and a battery arriving during sleep is noticed;
+the power mode changes, but only the 500 ms hold wakes the board.
 
 ### USB BOOTSEL Mode
 
@@ -249,20 +265,28 @@ would reset the chip out of BOOTSEL ~500 ms later), and calls
 ### Startup Sequence
 
 1. `powerBegin()` parks all four gate-driver inputs low (SIO outputs, LOW) before
-   anything else.
+   anything else; the watchdog is enabled (500 ms) inside it, and setup feeds it
+   immediately after `powerBegin()` returns.
 2. FastLED is initialised for the five WS2812B LEDs; dither disabled; brightness
    applied; LEDs cleared.
-3. The entropy and button services are initialised (entropy feeds the 5V toy modes only).
+3. The entropy and button services are initialised (entropy feeds the 5V toy modes only),
+   and the watchdog is fed again before the sweep.
 4. A short startup sweep across all five LEDs (HSV hues, 18 ms per LED), feeding
    the watchdog after each step, then a 70 ms delay with a final watchdog feed.
 5. The interface enters the default Status mode.
 
-The ADS7128 is probed at 400 kHz first. A chip that answers only at 100 kHz is
-detected and reported (`WARN: ADS7128 only at 100 kHz; arming disabled`), but the
-bridge cannot be armed on that bus; the 400 kHz probe is retried every 500 ms
-while the bridge is disarmed. The I²C timeout is capped at 2 ms so a stuck bus
-cannot block the loop. A missing chip is reported on Serial and disables arming
-but does not latch a fault.
+The ADS7128 is probed at 400 kHz first. Every probe also forces a known state:
+stop the sequencer (`SEQUENCE_CFG = 0`), manual conversion mode
+(`OPMODE_CFG = 0`), no averaging (`OSR_CFG = 0`), all channels analog
+(`PIN_CFG = 0`) and no appended status (`DATA_CFG = 0`), then enables the
+statistics module (`STATS_EN`) and reads it back. The reset values are the same,
+but the probe is also the recovery path after a bus glitch, so the state is
+written rather than assumed. A chip that answers only at 100 kHz is detected and
+reported (`WARN: ADS7128 only at 100 kHz; arming disabled`), but the bridge
+cannot be armed on that bus; the 400 kHz probe is retried every 500 ms while the
+bridge is disarmed. The I²C timeout is capped at 2 ms so a stuck bus cannot
+block the loop. A missing chip is reported on Serial and disables arming but
+does not latch a fault.
 
 ### Main Program Loop
 
@@ -274,9 +298,10 @@ On every iteration:
    and writes all four compares once per carrier, while the control tick only sets
    the amplitude.
 2. If in sleep mode, run the shutdown update and return.
-3. Update the entropy service.
-4. Check the menu timeout.
-5. Poll the button and dispatch gestures.
+3. Update the entropy service — only in 5V mode; it is skipped in inverter mode.
+4. Check the timeout for the timed menus (Main, Settings, Brightness, Speed, Info).
+   The Inverter portal is not timed.
+5. Poll the button (tap/hold) and dispatch gestures.
 6. Render the current UI state and call `FastLED.show()` at the 16 ms frame interval.
 
 ### Power Stage
@@ -383,10 +408,11 @@ Until it does, the 125 V receptacle ceiling is enforced on the estimate.
 
 The H-bridge has no hardware dead-time generator; the UCC27735 has interlock but no
 built-in dead time (datasheet §6.3.1), so dead time is entirely firmware's job.
-The scheme (checked by the host-side tests `tests/test_v19_pwm.py` — PWM/dead-time
-model — `tests/test_v19_pwm_waveform.py` — an independent model of the PWM
-peripheral, its dead time and the resulting drive waveform — and
-`tests/test_v19_model.py` — numeric/source checks):
+The scheme is checked against the RP2350 PWM’s documented behaviour (the SDK’s
+`hardware/pwm.h` states that a counter-compare write while running is
+double-buffered and takes effect at that slice’s next wrap) and a tick-level
+model of the three phase-offset slices, including sine and random duty steps
+and ISR delays from 0 to 1000 ticks:
 
 | GPIO | Leg / side | PWM slice / channel | Polarity | Compare (CC) |
 | --- | --- | --- | --- | --- |
@@ -406,13 +432,10 @@ with `dt = 75` ticks = 500 ns. The inverted-channel compares are delayed by
 `2·dt` and rounded to whole ticks (truncation would shave up to a tick off the
 programmed gap). Combined with the phase offsets this gives each leg a **500 ns
 gap on both edges** for any duty in the allowed band, which is why `|m|` is clamped to
-`PWM_M_MAX ≈ 0.9597`. The host-side model `tests/test_v19_pwm.py` confirms zero
-overlap and ≥ 500 ns gaps for both legs across the full modulation range,
-including the extremes; `tests/test_v19_pwm_waveform.py` re-derives the same
-result from the peripheral's own semantics rather than from the sketch's
-constants, and covers the dynamic case where the sine is rewritten every
-carrier and the slices latch at different instants; `tests/test_v19_model.py`
-checks the numeric constants and their sources.
+`PWM_M_MAX ≈ 0.9597`. The tick model shows zero overlap and a minimum 75-tick
+gap on all four edges of both legs across the full modulation range, including
+the extremes and the dynamic case where the sine is rewritten every carrier and
+the three slices latch at different instants.
 
 Note: GPIO 2 and GPIO 3 share slice 1 and therefore share one counter/phase. This
 is not a defect — the scheme does not require a per-channel phase inside a slice;
@@ -436,10 +459,9 @@ Two consequences, and they pull in opposite directions:
 * **The regulation model is correct.** The 339 Hz filter on each midpoint
   (C29/C30 across the 10 kΩ bottom resistor) turns the switching node into its
   average, so what the ADS7128 measures is the 60 Hz fundamental. Its RMS is
-  `m · Vbus / √2` — exactly what the droop estimator assumes. The host-side
-  model `tests/test_v19_pwm_waveform.py` confirms this tick by tick: the
-  carrier-average differential is exactly `m · Vbus`, and the 60 Hz fundamental
-  of the drive is `M · Vbus`.
+  `m · Vbus / √2` — exactly what the droop estimator assumes. A tick-level
+  model of the PWM peripheral confirms this: the carrier-average differential
+  is exactly `m · Vbus`, and the 60 Hz fundamental of the drive is `M · Vbus`.
 * **The transformer and the outlet see the whole waveform.** Over a mains
   cycle the modulation is a sine, so the cycle mean square is
   `Vbus² · mean|m| = Vbus² · 2A/π` and the total RMS of the differential is
@@ -496,26 +518,35 @@ toward 120.0 V RMS at the outlet).
 
 While running, the bus must stay within 21.75 ± 1.5 V; up to three consecutive
 out-of-range control ticks (30 ms) are tolerated before the fault latches, so a
-single load-dump excursion does not stop the inverter. The grace counter, the
-input-rail hysteresis and every debounce counter are file-scope state cleared by
-`startBridge()` and `stopBridge()`; a new run never inherits them from the
-previous one.
+single load-dump excursion does not stop the inverter. The grace counter and the
+debounce counters are file-scope state cleared by `startBridge()` and
+`stopBridge()`; a new run never inherits them from the previous one. The
+input-rail hysteresis is reset by `stopBridge()`, but deliberately retained
+across `startBridge()`: the `WAIT_BUS` gate proves the rail live on the same
+tick, and clearing the hysteresis there would coin-flip a battery sitting
+exactly on the 11 V edge.
 
 While disarmed and not faulted, the ADS7128 probe is retried every 500 ms — the
 400 kHz probe first, every time — so a recovered chip is picked up without a
 reset. Clearing a fault forces a fresh 400 kHz probe and a full five-channel
 sweep, and clears the clock flag so the high-speed bus has to be proved again
-before the next arm.
+before the next arm. A probe or fault clear deliberately does **not** zero the
+AIN0 timestamp: the power-mode detector must not read “we just re-probed the
+ADC” as “the battery was removed”. Only a genuinely stale rail reading (0.5 s
+without a sample) leaves inverter mode.
 
 Disarming at any time parks the gates low and returns to `POWER_IDLE`. Disarm is
 idempotent too. A fault always clears the armed flag before it parks, so `FAULT`
-and `ARMED=Y` can never both be true. Sleep mode, BOOTSEL entry, the 16 s menu
-timeout and leaving the Inverter portal all disarm first.
+and `ARMED=Y` can never both be true. Sleep mode, BOOTSEL entry and leaving the
+Inverter portal all disarm first. The 16 s timeout applies only to the timed
+menus, which are entered with the bridge already disarmed; the portal itself is
+not timed and keeps an armed inverter running.
 
 #### Protections
 
-Evaluated only while armed; the bridge is inhibited (not faulted) when sensors are
-absent:
+Evaluated only while armed. Arming is inhibited (not faulted) when sensors are
+absent at the arm attempt; a sensor that fails while the bridge is armed faults
+the bridge instead.
 
 * Over-current: input current ≥ 26 A for 2 consecutive control ticks (20 ms),
   so a single noisy INA240 sample cannot stop the inverter (warning at 22 A).
@@ -577,11 +608,10 @@ approximation, because the fit weights the samples:
   sweep with an I2C timing model. The bench must confirm the real figures.
 
   A 1 V step at full modulation therefore trips at about 9.0 ms against an
-  11 ms knee -- roughly 2 ms of margin in the host model, checked in
-  `tests/test_v19_protection_latency.py` against an independent fit, not the
-  sketch's own code. A 5 V or 10 V step saturates in 2.2 ms or 1.1 ms, faster
-  than any windowed 60 Hz estimate can resolve; those are supervisory-only,
-  and the hardware has to survive them. The same applies to an offset already
+  11 ms knee -- roughly 2 ms of margin in the host model; the bench must
+  confirm it. A 5 V or 10 V step saturates in 2.2 ms or 1.1 ms, faster than any
+  windowed 60 Hz estimate can resolve; those are supervisory-only, and the
+  hardware has to survive them. The same applies to an offset already
   present at start-up: it is caught during the soft start, where the
   modulation (and the AC flux) is still low and the offset has more flux
   margin -- not at full modulation.
@@ -601,15 +631,20 @@ approximation, because the fit weights the samples:
   counting in time instead -- it still sees the staircase. The per-channel fit
   removes the fundamental exactly, on any span of 12.5 ms or more, because
   each sample carries the carrier phase its conversion started at.
-* Sensor stale: checked before the rail/bus comparisons so a dead bus is attributed to the sensor; while driving, any ADS7128 channel older than 50 ms faults the bridge. A chip whose ADC has stopped but whose I2C still answers is caught a second way: three identical 12-bit codes in a row on either midpoint while the bridge is switching means the data is dead (a healthy switching bridge moves the code by more than a hundred LSB between consecutive samples, even at the peak of the 60 Hz swing). The DC-offset trip stands down while a repeat is pending, so the stale samples cannot misname the fault as a DC offset first. A chip that stops converting without NACKing would otherwise leave the protections comparing frozen data.
+* Sensor stale: checked before the rail/bus comparisons so a dead bus is attributed to the sensor; while driving, any ADS7128 channel older than 50 ms faults the bridge. A chip whose ADC has stopped but whose I2C still answers is caught a second way: while `POWER_RUNNING` and the modulation is above 0.10, three identical 12-bit codes in a row on either midpoint mean the data is dead. The detector is deliberately **not** armed during soft start: at m = 0 both midpoints sit at Vbus/2 and a healthy 12-bit channel can easily return the same code three times, which would abort every start. A dead ADC during soft start is still caught by
+`bridge output missing` once the commanded drive exceeds 15 V (five 100 Hz
+ticks, 50 ms). The DC-offset trip stands down while a repeat is pending, so the
+stale samples cannot misname the fault as a DC offset first. A chip that stops
+converting without NACKing would otherwise leave the protections comparing
+frozen data.
 * No drive measurement: the fit is allowed to be invalid for the milliseconds it takes to fill at the start of a run, but a run that never regains one faults after 500 ms -- without it the DC, over-voltage and bridge-plausibility checks are all blind at once.
 * Temperature sensor invalid: either TMP235 outside its -40...150 C specified range (an open or shorted sensor, not a temperature), debounced 30 ms. Over-temperature itself (>= 85 C on either sensor) is debounced 30 ms too; a converter glitch is shorter than that, a real thermal event is far longer.
 * ADS7128 communication failure while armed (NACK or read error; every failure path goes through one `adsFail()` so the presence flag, the 400 kHz flag and the sweep state can never drift apart).
 
 Over-current and over-temperature faults are latched and require an MCU reset.
-Any other fault can be cleared from the Inverter portal (double tap or hold),
-which disarms the bridge and forces a fresh ADS7128 probe plus a full sweep —
-recovery does not need an MCU reset.
+Any other fault can be cleared from the Inverter portal by **holding** the button
+(hold once to clear; hold again to arm), which disarms the bridge and forces a
+fresh ADS7128 probe plus a full sweep — recovery does not need an MCU reset.
 
 #### Measurements
 
@@ -632,6 +667,18 @@ five-channel round-robin gave the midpoints only 270 Hz and made the DC
 estimate need a full cycle of held values; the weighted sweep gives each
 midpoint a fresh sample every ~2 ms. The I2C timeout is capped at 2 ms so a
 stuck bus cannot block the loop for the default 1000 ms.
+
+Every probe writes `SEQUENCE_CFG = 0` (stop, manual sequence), `OPMODE_CFG = 0`
+(manual conversion), `OSR_CFG = 0` (no averaging), `PIN_CFG = 0` (all channels
+analog) and `DATA_CFG = 0` (no appended status), then enables `STATS_EN` and
+reads it back. A conversion is then: write the channel number to
+`CHANNEL_SEL` (its low nibble is `MANUAL_CHID`), set `CNVST`, poll `OSR_DONE`
+(briefly), and read the two `RECENT_CHx` bytes as a continuous block. The
+12-bit result is **left-aligned** in those two bytes (`(MSB << 8 | LSB) >> 4`),
+which is what `adsCodeToVolts()` assumes. The probe writes the mode registers
+explicitly because it is also the recovery path after a bus glitch; a device
+left in auto-sequence or autonomous mode would not honour the manual
+`CHANNEL_SEL` + `CNVST` path.
 
 Each midpoint channel keeps its own 32-entry ring of `(time, volts, sin, cos)`
 samples, with the 60 Hz carrier phase captured when the conversion *started*
@@ -664,8 +711,8 @@ and the set-bit opcode is documented to *set* bits (datasheet §8.5.2.2). If
 `OSR_DONE` does not assert within 200 µs -- which is a hundred times the
 conversion time -- the driver does not fault: it reads the result, which is
 long since ready, and prints `WARN: ADS7128 OSR_DONE did not assert` once.
-This matters because with the averaging filter disabled (`OSR_CFG` = 0, the
-reset value, which the datasheet defines as "No averaging") the bit is
+This matters because with the averaging filter disabled (`OSR_CFG` = 0, which
+the probe writes explicitly and the datasheet defines as "No averaging") the bit is
 documented as the *averaging* status and may never assert at all. A genuinely
 dead chip is still caught: the result read fails and raises `ADS7128 read`.
 
@@ -728,14 +775,18 @@ V1.9 combines the complete five-LED Portal Interface Engine with the Lamoka1/2
 power stage:
 
 * Five individually controlled WS2812B RGB LEDs
-* Single multi-gesture button interface (five gestures)
+* Single two-gesture button interface (tap/hold, V1.8 debounce and timing);
+  one physical press cannot produce two events
 * Persistent menu cursors and a mode-dependent home menu (three items in
   inverter mode, five in 5V mode)
 * Status display plus the V1.8 toy modes in 5V mode; Inverter portal instead
   in inverter mode; no games anywhere
 * Adjustable brightness and animation speed, an information interface
-* Automatic menu timeout, software shutdown and wake-up, USB BOOTSEL entry
-* An Inverter portal for arming, status display and fault clearing
+* Automatic timeout for the timed menus; software shutdown and wake-up;
+  USB BOOTSEL entry
+* An Inverter portal for arming, status display and fault clearing — tap exits
+  (and disarms), hold clears/arms; the portal itself never times out, so an
+  armed inverter keeps running
 * A firmware-generated H-bridge PWM with 500 ns dead time on both edges, the sine
   advanced by a 20 kHz carrier-wrap ISR on slice 0 with a 64-point interpolated
   table

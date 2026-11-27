@@ -1,8 +1,8 @@
-ERC report (2026-11-11T09:01:07, Encoding UTF8)
+ERC report (2026-11-25T15:58:35, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(5750 mils, 950 mils): Symbol J12 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Power input are connected
@@ -13,7 +13,7 @@ Report includes: Errors, Warnings
     ; warning
     @(5750 mils, 1050 mils): Symbol J12 Pin 2 [2, Unspecified, Line]
     @(3800 mils, 2250 mils): Symbol J4 Pin 1 [Pin_1, Passive, Line]
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(9000 mils, 1050 mils): Symbol J8 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Unspecified are connected
@@ -28,7 +28,7 @@ Report includes: Errors, Warnings
     ; warning
     @(9000 mils, 1150 mils): Symbol J8 Pin 2 [2, Unspecified, Line]
     @(12050 mils, 3100 mils): Symbol U5 Pin 11 [HS, Input, Line]
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(9000 mils, 1400 mils): Symbol J9 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Unspecified are connected
@@ -43,7 +43,7 @@ Report includes: Errors, Warnings
     ; warning
     @(9000 mils, 1500 mils): Symbol J9 Pin 2 [2, Unspecified, Line]
     @(12050 mils, 4400 mils): Symbol U6 Pin 11 [HS, Input, Line]
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(9000 mils, 1750 mils): Symbol J10 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Unspecified are connected
@@ -54,7 +54,7 @@ Report includes: Errors, Warnings
     ; warning
     @(9000 mils, 1750 mils): Label 'BLACK'
     @(9000 mils, 1850 mils): Label 'ORANGE'
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(9000 mils, 2100 mils): Symbol J11 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Unspecified are connected
@@ -65,7 +65,7 @@ Report includes: Errors, Warnings
     ; warning
     @(9000 mils, 2100 mils): Label 'RED'
     @(9000 mils, 2200 mils): Label 'YELLOW'
-[footprint_link_issues]: The current configuration does not include the footprint library ''
+[lib_symbol_mismatch]: Symbol '1733570' doesn't match copy in library '1733570'
     ; warning
     @(9550 mils, 3050 mils): Symbol J7 [1733570]
 [pin_to_pin]: Pins of type Unspecified and Unspecified are connected

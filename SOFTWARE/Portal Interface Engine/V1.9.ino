@@ -35,10 +35,23 @@ struct FundamentalFit;
  * LAMOKA1/2 MAIN BOARD — PORTAL INTERFACE ENGINE V1.9
  * ================================================================
  *
- First PIE release that runs on the main Lamoka1/2 board
- * the H-bridge power stage.  Derived from V1.8 (DEV-Brain UI firmware);
+ * First PIE release that runs on the main Lamoka1/2 board with the
+ * H-bridge power stage.  Derived from V1.8 (DEV-Brain UI firmware);
  * the UI gestures, effects and style are preserved and scaled to the
  * main board's five WS2812B LEDs.
+ *
+ * BUTTON — V1.8 SEMANTICS, UNCHANGED
+ * ----------------------------------
+ * The one button has exactly two gestures, and one physical press can
+ * never produce both:
+ *   - short tap: one event after a debounced release
+ *   - hold: one event at 500 ms (or on release if held past it)
+ * Menus use tap = next item, hold = select.  Status mode uses tap =
+ * open the menu; the toy modes use tap for their effect and hold = open
+ * the menu.  The Inverter portal is a mode, not a timed menu: it does
+ * not time out, so an armed inverter keeps running.  A tap leaves the
+ * portal (and therefore disarms); a hold clears a fault or toggles the
+ * arm state.
  *
  * POWER TOPOLOGY
  * --------------
@@ -107,6 +120,13 @@ struct FundamentalFit;
 #define FRAME_MS           16
 #define MENU_TIMEOUT_MS    16000UL
 
+// V1.8 button timing.  These are the only two gestures in the UI: a tap
+// (30-500 ms) and a hold (>= 500 ms).  Keeping the exact V1.8 constants
+// makes the main-board UI behave like the proven DEV-Brain firmware.
+#define BUTTON_DEBOUNCE_MS 25UL
+#define BUTTON_TAP_MIN_MS  30UL
+#define BUTTON_HOLD_MS     500UL
+
 CRGB leds[NUM_LEDS];
 
 /* ================================================================
@@ -127,10 +147,7 @@ const CRGB COLOR_PORTAL_AMBER  = CRGB(255, 150, 20);
 enum Gesture : uint8_t {
   G_NONE,
   G_TAP,
-  G_DOUBLE,
-  G_HOLD,
-  G_LONG_HOLD,
-  G_VERY_LONG
+  G_HOLD
 };
 
 enum UIState : uint8_t {
@@ -201,79 +218,85 @@ void renderCursor(uint8_t index) {
 }
 
 /* ================================================================
- * BUTTON SERVICE
+ * BUTTON SERVICE — V1.8, ONE EVENT PER PHYSICAL PRESS
  * ================================================================ */
 class ButtonService {
-  bool lastRaw         = HIGH;
-  bool wasPressed      = false;
-  bool pendingTap      = false;
-  bool holdFired       = false;
-  bool longFired       = false;
-  bool veryLongFired   = false;
-  uint32_t pressStart  = 0;
-  uint32_t debounceStart = 0;
-  uint32_t lastTap     = 0;
+  bool lastRaw = HIGH;
+  bool stableRaw = HIGH;
+  bool buttonPressed = false;
+  bool holdSent = false;
+  bool ignoreUntilRelease = false;
+  uint32_t rawChangedAt = 0;
+  uint32_t pressStart = 0;
 
 public:
   void begin() {
     pinMode(BUTTON_PIN, INPUT_PULLUP);
+
+    // SW1 is active-low: idle is HIGH, a press connects GPIO0 to ground.
     lastRaw = digitalRead(BUTTON_PIN);
-    debounceStart = millis();
+    stableRaw = lastRaw;
+    rawChangedAt = millis();
+    buttonPressed = false;
+    holdSent = false;
+
+    // Do not turn a button held during power-up into a phantom hold event.
+    ignoreUntilRelease = (stableRaw == LOW);
   }
 
-  Gesture poll(bool inMenu) {
-    bool raw = digitalRead(BUTTON_PIN);
-    uint32_t now = millis();
+  Gesture poll() {
+    const bool raw = digitalRead(BUTTON_PIN);
+    const uint32_t now = millis();
 
+    // Record every raw edge, then wait for it to remain stable.
     if (raw != lastRaw) {
-      debounceStart = now;
       lastRaw = raw;
+      rawChangedAt = now;
     }
-    if (now - debounceStart < 28) return G_NONE;
+    if (now - rawChangedAt < BUTTON_DEBOUNCE_MS) return G_NONE;
 
-    bool pressed = !raw;
+    // Apply a debounced transition.
+    if (raw != stableRaw) {
+      stableRaw = raw;
 
-    if (pressed && !wasPressed) {
-      wasPressed = true;
-      pressStart = now;
-      holdFired = longFired = veryLongFired = false;
+      if (stableRaw == LOW) {
+        if (ignoreUntilRelease) return G_NONE;
+        buttonPressed = true;
+        holdSent = false;
+        pressStart = rawChangedAt;
+        return G_NONE;
+      }
+
+      // Stable HIGH: the button has been released.
+      if (ignoreUntilRelease) {
+        ignoreUntilRelease = false;
+        buttonPressed = false;
+        holdSent = false;
+        return G_NONE;
+      }
+      if (!buttonPressed) return G_NONE;
+
+      buttonPressed = false;
+      const uint32_t heldMs = rawChangedAt - pressStart;
+
+      // If the hold threshold was crossed, it was (or is now) one hold.
+      if (heldMs >= BUTTON_HOLD_MS) {
+        const bool alreadySent = holdSent;
+        holdSent = false;
+        return alreadySent ? G_NONE : G_HOLD;
+      }
+
+      holdSent = false;
+      if (heldMs >= BUTTON_TAP_MIN_MS) return G_TAP;
       return G_NONE;
     }
 
-    if (pressed) {
-      uint32_t held = now - pressStart;
-      if (held >= 2800 && !veryLongFired) {
-        veryLongFired = true;
-        return G_VERY_LONG;
-      }
-      if (held >= 1200 && !longFired) {
-        longFired = true;
-        return G_LONG_HOLD;
-      }
-      if (held >= 550 && !holdFired) {
-        holdFired = true;
-        return G_HOLD;
-      }
-    }
-
-    if (!pressed && wasPressed) {
-      wasPressed = false;
-      uint32_t held = now - pressStart;
-      if (!holdFired && !longFired && !veryLongFired && held < 400) {
-        if (inMenu) return G_TAP;
-        if (lastTap && now - lastTap < 380) {
-          lastTap = 0;
-          pendingTap = false;
-          return G_DOUBLE;
-        }
-        lastTap = now;
-        pendingTap = true;
-      }
-    }
-
-    if (!inMenu && pendingTap && lastTap && now - lastTap >= 380) {
-      pendingTap = false;
-      return G_TAP;
+    // Emit a hold once while the electrical input is still LOW. Checking raw
+    // prevents a release that is being debounced from becoming a false hold.
+    if (buttonPressed && raw == LOW && !holdSent &&
+        now - pressStart >= BUTTON_HOLD_MS) {
+      holdSent = true;
+      return G_HOLD;
     }
 
     return G_NONE;
@@ -406,11 +429,6 @@ public:
   void update(Gesture g) override {
     if (g == G_TAP) {
       flare = 160;
-    }
-    if (g == G_DOUBLE) {
-      flare = 240;
-      chooseTarget();
-      sourceVel = (int8_t)(entropy.range(5) - 2);
     }
   }
 
@@ -551,8 +569,6 @@ public:
       if (extending) extending = false;
       else launch();
     }
-    if (g == G_DOUBLE) launch();
-    if (g == G_HOLD) clash = 16;
   }
 
   void render() override {
@@ -564,7 +580,11 @@ public:
     if (extending) power = qadd8(power, rate);
     else           power = qsub8(power, 10);
 
-    uint8_t len = scale8(power, NUM_LEDS);
+    // scale8(power, NUM_LEDS) tops out at NUM_LEDS-1 (255*5/256 = 4),
+    // which would leave the tip LED dark forever.  Use the full strip.
+    uint16_t len16 = ((uint16_t)power * NUM_LEDS) / 255;
+    uint8_t len = (uint8_t)len16;
+    if (len > NUM_LEDS) len = NUM_LEDS;
 
     for (uint8_t i = 0; i < len; i++) {
       uint8_t b = qsub8(255, (uint8_t)(i * 22));
@@ -613,8 +633,7 @@ public:
   void enter() override { hue = entropy.next8(); }
 
   void update(Gesture g) override {
-    if (g == G_TAP)    spd = (uint8_t)(spd % 10 + 1);
-    if (g == G_DOUBLE) rev = !rev;
+    if (g == G_TAP) spd = (uint8_t)(spd % 10 + 1);
   }
 
   void render() override {
@@ -650,12 +669,15 @@ void touchMenu() {
 }
 
 bool inAnyMenu() {
+  // The Inverter portal is deliberately NOT a timed menu.  It is the
+  // running display for the power stage, and disarming the bridge after
+  // 16 s would make the inverter stop while the user is using it.  A tap
+  // leaves the portal (and disarms); the portal itself never times out.
   return uiState == UI_MENU_MAIN   ||
          uiState == UI_MENU_SETTINGS ||
          uiState == UI_BRIGHTNESS  ||
          uiState == UI_SPEED       ||
-         uiState == UI_INFO ||
-          uiState == UI_INVERTER;
+         uiState == UI_INFO;
 }
 
 /* ================================================================
@@ -678,12 +700,13 @@ void renderMainMenu() {
   clearLeds();
   if (inverterPower) {
     // D1 blue (status), D2 purple (inverter), D3 amber (settings).
+    // Only three items exist in this personality; D4/D5 stay dark.
     uint8_t base = menuWindowBase(mainCursor, 3);
     for (uint8_t i = 0; i < NUM_LEDS; i++) {
       uint8_t item = base + i;
       if (item == 0) leds[i] = COLOR_PORTAL_BLUE;
       else if (item == 1) leds[i] = COLOR_PORTAL_PURPLE;
-      else leds[i] = COLOR_PORTAL_AMBER;
+      else if (item == 2) leds[i] = COLOR_PORTAL_AMBER;
     }
     renderCursor(menuCursorLed(mainCursor, base));
     return;
@@ -786,9 +809,13 @@ void updateShutdown() {
 
   if (digitalRead(BUTTON_PIN) == LOW) {
     if (!sleepStart) sleepStart = millis();
-    if (millis() - sleepStart >= 1500) {
+    if (millis() - sleepStart >= BUTTON_HOLD_MS) {
       sleepStart = 0;
       applyBrightness();
+      // Re-arm the debounced button while it is still held: begin() sees
+      // LOW and ignores the rest of this press until release, so waking
+      // cannot also open the menu or fire a hold event.
+      button.begin();
       uiState = UI_MODE;
       currentMainMode = 0;
       mainCursor = 0;
@@ -822,8 +849,7 @@ void enterBootsel() {
  * ================================================================ */
 void returnToIdle() {
   // Idle means disarmed.  The UI's resting state must never leave the
-  // inverter able to start on its own after the portal or a menu is left,
-  // and a long hold is one of the documented ways to stop it.
+  // inverter able to start on its own after the portal or a menu is left.
   powerSetArmed(false);
   uiState = UI_MODE;
   currentMainMode = 0;
@@ -838,17 +864,10 @@ void handleUI(Gesture g) {
   if (g == G_NONE) return;
   if (inAnyMenu()) touchMenu();
 
-  // Very-long → force idle
-  if (g == G_VERY_LONG) {
-    powerSetArmed(false);   // stop the bridge before any blocking delay
-    fill_solid(leds, NUM_LEDS, COLOR_HOT_PINK);
-    FastLED.show();
-    delay(120);
-    returnToIdle();
-    return;
-  }
-
   // -------- NORMAL MODE --------
+  // V1.8 rule: hold opens the home menu from any mode; a tap in Status
+  // (the only mode with no effect of its own) opens it too.  The toy modes
+  // keep tap for their effect.
   if (uiState == UI_MODE) {
     if (g == G_HOLD) {
       mainCursor = currentMainMode;
@@ -856,8 +875,10 @@ void handleUI(Gesture g) {
       touchMenu();
       return;
     }
-    if (g == G_LONG_HOLD) {
-      returnToIdle();
+    if (g == G_TAP && currentMainMode == 0) {
+      mainCursor = 0;
+      uiState = UI_MENU_MAIN;
+      touchMenu();
       return;
     }
     mainModes[currentMainMode]->update(g);
@@ -873,62 +894,57 @@ void handleUI(Gesture g) {
       mainCursor = (uint8_t)((mainCursor + 1) % homeItems);
       return;
     }
-    if (g == G_DOUBLE) {
-      mainCursor = (mainCursor == 0) ? homeItems - 1 : mainCursor - 1;
-      return;
-    }
     if (g == G_HOLD) {
-      switch (mainCursor) {
-        case 0:
-          currentMainMode = 0;
-          modeStatus.enter();
-          uiState = UI_MODE;
-          return;
-        case 1:
-          if (inverterPower) {
-            uiState = UI_INVERTER;
-          } else {
-            currentMainMode = 1;
-            modeFire.enter();
-            uiState = UI_MODE;
-          }
+      if (mainCursor == 0) {
+        currentMainMode = 0;
+        modeStatus.enter();
+        uiState = UI_MODE;
+        return;
+      }
+      if (inverterPower) {
+        if (mainCursor == 1) {
+          uiState = UI_INVERTER;
           touchMenu();
           return;
-        case 2:
-          if (inverterPower) {
-            uiState = UI_MENU_SETTINGS;
-          } else {
-            currentMainMode = 2;
-            modeSaber.enter();
-            uiState = UI_MODE;
-          }
-          touchMenu();
-          return;
-        case 3:
-          currentMainMode = 3;
-          modeRainbow.enter();
-          uiState = UI_MODE;
-          return;
-        case 4:
+        }
+        if (mainCursor == 2) {
           uiState = UI_MENU_SETTINGS;
           touchMenu();
           return;
+        }
+        return;
+      }
+      if (mainCursor == 1) {
+        currentMainMode = 1;
+        modeFire.enter();
+        uiState = UI_MODE;
+        return;
+      }
+      if (mainCursor == 2) {
+        currentMainMode = 2;
+        modeSaber.enter();
+        uiState = UI_MODE;
+        return;
+      }
+      if (mainCursor == 3) {
+        currentMainMode = 3;
+        modeRainbow.enter();
+        uiState = UI_MODE;
+        return;
+      }
+      if (mainCursor == 4) {
+        uiState = UI_MENU_SETTINGS;
+        touchMenu();
+        return;
       }
     }
-    if (g == G_LONG_HOLD) {
-      returnToIdle();
-      return;
-    }
+    return;
   }
 
   // -------- SETTINGS MENU --------
   if (uiState == UI_MENU_SETTINGS) {
     if (g == G_TAP) {
       settingsCursor = (uint8_t)((settingsCursor + 1) % SETTINGS_COUNT);
-      return;
-    }
-    if (g == G_DOUBLE) {
-      settingsCursor = (settingsCursor == 0) ? SETTINGS_COUNT - 1 : settingsCursor - 1;
       return;
     }
     if (g == G_HOLD) {
@@ -982,12 +998,7 @@ void handleUI(Gesture g) {
         return;
       }
     }
-    if (g == G_LONG_HOLD) {
-      uiState = UI_MENU_MAIN;
-      mainCursor = inverterPower ? 2 : 4;
-      touchMenu();
-      return;
-    }
+    return;
   }
 
   // -------- BRIGHTNESS --------
@@ -999,14 +1010,7 @@ void handleUI(Gesture g) {
       touchMenu();
       return;
     }
-    if (g == G_DOUBLE) {
-      brightLevel = (brightLevel == 0) ? 9 : brightLevel - 1;
-      globalBrightness = brightVals[brightLevel];
-      applyBrightness();
-      touchMenu();
-      return;
-    }
-    if (g == G_HOLD || g == G_LONG_HOLD) {
+    if (g == G_HOLD) {
       uiState = UI_MENU_SETTINGS;
       settingsCursor = settingsReturnCursor;
       touchMenu();
@@ -1022,13 +1026,7 @@ void handleUI(Gesture g) {
       touchMenu();
       return;
     }
-    if (g == G_DOUBLE) {
-      speedLevel = (speedLevel == 0) ? 9 : speedLevel - 1;
-      globalSpeed = speedVals[speedLevel];
-      touchMenu();
-      return;
-    }
-    if (g == G_HOLD || g == G_LONG_HOLD) {
+    if (g == G_HOLD) {
       uiState = UI_MENU_SETTINGS;
       settingsCursor = settingsReturnCursor;
       touchMenu();
@@ -1043,12 +1041,7 @@ void handleUI(Gesture g) {
       touchMenu();
       return;
     }
-    if (g == G_DOUBLE) {
-      infoPage = (infoPage == 0) ? 2 : infoPage - 1;
-      touchMenu();
-      return;
-    }
-    if (g == G_HOLD || g == G_LONG_HOLD) {
+    if (g == G_HOLD) {
       uiState = UI_MENU_SETTINGS;
       settingsCursor = settingsReturnCursor;
       touchMenu();
@@ -1056,40 +1049,31 @@ void handleUI(Gesture g) {
     }
   }
 
+  // -------- INVERTER PORTAL --------
+  // Tap leaves the portal.  Leaving always disarms, so there is no way to
+  // walk away from a live bridge by accident.  Hold is the one action:
+  // clear a latched (non-over) fault, or arm/disarm.
   if (uiState == UI_INVERTER) {
     if (g == G_TAP) {
-      // No action: the portal is a status display.
-      touchMenu();
-      return;
-    }
-    if (g == G_DOUBLE) {
-      if (powerFaulted()) powerClearFault();
+      powerSetArmed(false);
+      uiState = UI_MENU_MAIN;
+      mainCursor = 1;
       touchMenu();
       return;
     }
     if (g == G_HOLD) {
       if (powerFaulted()) {
         powerClearFault();
-        touchMenu();
         return;
       }
-      if (!powerSensorsOk()) {
-        touchMenu();
-        return;
+      if (powerSensorsOk()) {
+        powerSetArmed(!powerArmed());
       }
-      powerSetArmed(!powerArmed());
-      touchMenu();
-      return;
-    }
-    if (g == G_LONG_HOLD) {
-      powerSetArmed(false);   // leaving the portal stops the inverter
-      uiState = UI_MENU_MAIN;
-      mainCursor = 1;
-      touchMenu();
       return;
     }
   }
 }
+
 
 /* ================================================================
  * RENDER UI
@@ -1191,9 +1175,15 @@ void renderUI() {
  *  - Dead time is ≥ 500 ns on both edges by construction (phase-offset
  *    slices plus delayed inverted-channel compare).  The sine is written
  *    from the 20 kHz carrier-wrap ISR, once per period, so loop jitter
- *    cannot make the two slices latch different duty values.
+ *    cannot make the three slices latch different duty values.  The RP2350
+ *    PWM counter-compare register is double-buffered in hardware: the SDK
+ *    (hardware/pwm.h) documents that a write while running takes effect at
+ *    that slice's next wrap, which is what makes the phase offsets safe.
+ *    A tick-level model (sine and random duty steps, ISR delays 0-1000
+ *    ticks) shows a 75-tick minimum gap on both edges of both legs.
  *  - Any fault latches POWER_FAULT and parks the gates low.  Non-critical
- *    faults can be cleared from the Inverter portal (double tap or hold);
+ *    faults can be cleared from the Inverter portal (hold to clear, then
+ *    hold again to arm);
  *    over-current and over-temperature require an MCU reset.  Clearing
  *    disarms the bridge.
  *  - Sleep mode and BOOTSEL entry disarm the bridge before acting.
@@ -1270,6 +1260,10 @@ static_assert(F_CPU == 150000000UL,
 #define ADS7128_SYSTEM_STATUS  0x00
 #define ADS7128_GENERAL_CFG    0x01
 #define ADS7128_DATA_CFG       0x02
+#define ADS7128_OSR_CFG        0x03
+#define ADS7128_OPMODE_CFG     0x04
+#define ADS7128_PIN_CFG        0x05
+#define ADS7128_SEQUENCE_CFG   0x10
 #define ADS7128_CHANNEL_SEL    0x11
 #define ADS7128_RECENT_CH0_LSB 0xA0
 
@@ -1634,9 +1628,10 @@ static uint8_t outMissingCount = 0;
 static uint8_t dcFaultCount = 0;
 // Silent-death detector state: last 12-bit code per midpoint channel and
 // how many times in a row it repeated.  A chip whose ADC has stopped (but
-// whose I2C still answers) returns the same code forever; with the bridge
-// switching, a healthy midpoint channel moves >>1 LSB per millisecond, so
-// three identical codes in a row while driving means the data is dead.
+// whose I2C still answers) returns the same code forever.  The detector is
+// armed only while POWER_RUNNING and the modulation is above 0.10, so the
+// deliberately-static midpoints during soft start cannot look like a fault;
+// at run the healthy midpoint moves hundreds of counts between samples.
 static uint16_t adsRepCode[2] = {0xFFFF, 0xFFFF};
 static uint8_t  adsRepCount[2] = {0, 0};
 static uint8_t outOvCount = 0;
@@ -1736,8 +1731,8 @@ static bool     adsSlowWarned = false;  // running on the 100 kHz fallback
 // delivering rather than merely skipped a slot.
 #define ADS_STALE_US 50000UL
 // Input-rail reading age that still counts as "battery present" for the power
-// mode.  Looser than ADS_STALE_US on purpose: a loop stall (the 120 ms
-// very-long-hold flash, or the sleep pass) must not read as a lost battery
+// mode.  Looser than ADS_STALE_US on purpose: a loop stall (the shutdown pass,
+// a menu transition, or the 120 ms sleep wake) must not read as a lost battery
 // and flip the mode.  Entry into inverter mode still needs a fresh sample.
 #define RAIL_MODE_STALE_US 500000UL
 enum AdsPhase : uint8_t { ADS_IDLE, ADS_WAITING, ADS_READING };
@@ -1893,7 +1888,11 @@ static bool adsProbe(bool fastClock) {
   adsOsrWarned = false;
   adsRepCode[0] = adsRepCode[1] = 0xFFFF;
   adsRepCount[0] = adsRepCount[1] = 0;
-  for (uint8_t i = 0; i < ADS_CH_COUNT; i++) adsChTime[i] = 0;
+  // Do NOT zero adsChTime here.  The power-mode detector uses the age of the
+  // last AIN0 sample to decide whether the battery is still present; a probe
+  // is not a lost rail reading.  adsSwept=false and adsSeenMask=0 already
+  // force a fresh five-channel sweep, and sensorsOk cannot become true until
+  // that sweep has actually refreshed every channel.
   // Drop the measurement window.  Its samples were taken with the old
   // phase reference and channel state; a fresh run rebuilds it.
   midIndexA = midIndexB = 0;
@@ -1904,6 +1903,20 @@ static bool adsProbe(bool fastClock) {
   primaryRms = 0.0f;
   inferredOutletRms = 0.0f;
   if (!adsReadReg(ADS7128_SYSTEM_STATUS, &status)) return false;
+
+  // Force a known manual-conversion state on every probe.  The reset
+  // values already are manual/no-averaging/all-analog, but a probe is also
+  // the recovery path after a bus glitch, and a device left in auto-sequence
+  // or autonomous mode would not honour the CNVST + MANUAL_CHID conversion
+  // below.  Stop the sequencer first (datasheet §8.4.4 requires SEQ_START=0
+  // before a mode change), then select manual conversion, no averaging and
+  // all channels analog.  These are the datasheet reset values, written
+  // explicitly rather than assumed.
+  if (!adsWriteReg(ADS7128_SEQUENCE_CFG, 0x00)) return false;  // SEQ_START=0, SEQ_MODE=00
+  if (!adsWriteReg(ADS7128_OPMODE_CFG, 0x00)) return false;     // CONV_MODE=00 (manual)
+  if (!adsWriteReg(ADS7128_OSR_CFG, 0x00)) return false;        // no averaging
+  if (!adsWriteReg(ADS7128_PIN_CFG, 0x00)) return false;        // all channels analog
+
   // Force DATA_CFG to not append status bits, so reads are pure 16-bit codes.
   if (!adsWriteReg(ADS7128_DATA_CFG, 0x00)) return false;
   // RECENT_CHx only records while the statistics module is enabled
@@ -2010,11 +2023,16 @@ static void adsService() {
     float volts = adsCodeToVolts(code);
     uint32_t nowUs = micros();
     if ((ch == 2 || ch == 3) &&
-        (pState == POWER_STARTING || pState == POWER_RUNNING)) {
-      // Silent-death detector, evaluated at sample time so a dead chip is
-      // named before its stale samples can trip the DC-offset check with a
-      // misleading reason.  Three identical 12-bit codes in a row on a
-      // switching bridge is not a measurement; see the declaration above.
+        pState == POWER_RUNNING && modulation > 0.10f) {
+      // Silent-death detector.  It must only run when the bridge is at a
+      // useful modulation: during soft start m begins at exactly 0, the two
+      // midpoints sit at Vbus/2, and a healthy 12-bit channel can easily
+      // return the same code for three samples in a row.  Faulting on that
+      // would abort every start.  Once RUNNING at 120 V the midpoint moves
+      // hundreds of counts between samples, so three identical codes really
+      // do mean the ADC data is frozen.  (A dead ADC during soft start is
+      // still caught by the "bridge output missing" check as soon as the
+      // commanded drive exceeds 15 V.)
       uint8_t m = (uint8_t)(ch - 2);
       if (code == adsRepCode[m]) {
         if (++adsRepCount[m] >= 3) {
@@ -2025,6 +2043,12 @@ static void adsService() {
         adsRepCode[m] = code;
         adsRepCount[m] = 0;
       }
+    } else if (ch == 2 || ch == 3) {
+      // Keep the detector fresh: a repeat counted before the gate opened
+      // must not carry into a later run.
+      uint8_t m = (uint8_t)(ch - 2);
+      adsRepCode[m] = 0xFFFF;
+      adsRepCount[m] = 0;
     }
     switch (ch) {
       case 0: vIn   = volts / DIV_AIN0; break;
@@ -3053,7 +3077,9 @@ void powerClearFault() {
   adsSwept = false;
   adsPhase = ADS_IDLE;
   adsConvStartUs = 0;
-  for (uint8_t i = 0; i < ADS_CH_COUNT; i++) adsChTime[i] = 0;
+  // Leave adsChTime alone.  The mode detector must not read a fault clear as
+  // a missing battery; adsSwept=false and adsPresent=false already force a
+  // fresh probe and sweep before the bridge can be armed again.
   lastProbeMs = 0;
   stopBridge();
   if (Serial) Serial.println("Fault cleared (disarmed)");
@@ -3152,6 +3178,7 @@ void setup() {
 
   // Power stage first: gates low before anything else can wiggle them.
   powerBegin();
+  watchdog_update();
 
   FastLED.addLeds<WS2812B, LED_PIN, GRB>(leds, NUM_LEDS);
   FastLED.setDither(0);
@@ -3160,6 +3187,7 @@ void setup() {
 
   entropy.begin();
   button.begin();
+  watchdog_update();
 
   // Known-good startup sweep scaled to five LEDs.
   for (uint8_t i = 0; i < NUM_LEDS; i++) {
@@ -3189,7 +3217,10 @@ void loop() {
   // Power-stage service runs every iteration and is strictly non-blocking.
   powerService(now);
 
-  entropy.update();
+  // Entropy is only used by the 5V toy modes.  Do not spend TRNG/loop time
+  // on it in inverter mode, where nothing consumes it and the loop has a
+  // 20 kHz bridge and a millisecond-scale ADC sweep to service.
+  if (!inverterPower) entropy.update();
 
   // Sleep blanks the LEDs once, in enterShutdown().  The loop itself must not
   // be throttled here: the ADS7128 state machine advances one step per loop
@@ -3205,9 +3236,8 @@ void loop() {
     returnToIdle();
   }
 
-  // Treat the Inverter portal as a non-menu for gesture synthesis so its
-  // double-tap (fault clear) is produced; other menus keep immediate taps.
-  Gesture g = button.poll(inAnyMenu() && uiState != UI_INVERTER);
+  // V1.8 button: one tap or one hold per press, no gesture synthesis.
+  Gesture g = button.poll();
   if (g != G_NONE) handleUI(g);
 
   if (now - lastFrame >= FRAME_MS) {
@@ -3247,8 +3277,10 @@ void renderInverter() {
   }
 
   if (st == POWER_STARTING) {
-    float v = powerBusVolts();
-    float frac = v / VBUS_NOMINAL;
+    // Soft-start progress: the ESTIMATED outlet rises with the ramp.  The
+    // bus is already at 21.75 V (the LM5122 runs autonomously), so showing
+    // bus voltage here would leave all five LEDs lit for the whole ramp.
+    float frac = powerOutputVolts() / OUTPUT_TARGET_RMS;
     if (frac < 0.0f) frac = 0.0f;
     if (frac > 1.0f) frac = 1.0f;
     uint8_t lit = (uint8_t)(frac * NUM_LEDS);

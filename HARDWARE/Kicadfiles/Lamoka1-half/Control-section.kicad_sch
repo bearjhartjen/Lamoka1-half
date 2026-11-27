@@ -10130,7 +10130,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Fenghua (Guangdong Fenghua Advanced Tech)"
 			(at 309.88 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -10256,7 +10256,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 285.75 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -10401,7 +10401,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 119.38 45.72 90)
 			(hide yes)
 			(show_name no)
@@ -10602,7 +10602,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 129.54 60.96 90)
 			(hide yes)
 			(show_name no)
@@ -10807,7 +10807,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 87.63 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -10955,7 +10955,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 161.29 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -11245,7 +11245,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 165.1 212.09 90)
 			(hide yes)
 			(show_name no)
@@ -11379,7 +11379,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 162.56 77.47 90)
 			(hide yes)
 			(show_name no)
@@ -11516,7 +11516,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Semiconductors"
 			(at 40.64 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -11717,7 +11717,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 158.75 95.25 90)
 			(hide yes)
 			(show_name no)
@@ -11854,7 +11854,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Texas Instruments"
 			(at 265.43 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -12078,7 +12078,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "KEMET"
 			(at 134.62 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -12204,7 +12204,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 76.2 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -12419,7 +12419,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 59.69 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -12723,7 +12723,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay Semiconductors"
 			(at 40.64 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -12925,7 +12925,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Fenghua (Guangdong Fenghua Advanced Tech)"
 			(at 273.05 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -13059,7 +13059,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Abracon"
 			(at 205.74 46.99 90)
 			(hide yes)
 			(show_name no)
@@ -13174,7 +13174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 59.69 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -13311,7 +13311,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 115.57 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -13482,7 +13482,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Raspberry Pi"
 			(at 196.85 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13851,7 +13851,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Abracon"
 			(at 284.48 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -13972,7 +13972,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 87.63 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -14119,7 +14119,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 180.34 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -14412,7 +14412,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Advanced Monolithic Systems"
 			(at 81.28 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -14623,7 +14623,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Taiyo Yuden"
 			(at 254 143.51 90)
 			(hide yes)
 			(show_name no)
@@ -14838,7 +14838,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Pulse Electronics"
 			(at 321.31 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -15118,7 +15118,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 128.27 48.26 90)
 			(hide yes)
 			(show_name no)
@@ -15346,7 +15346,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 48.26 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -15493,7 +15493,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 191.77 43.18 90)
 			(hide yes)
 			(show_name no)
@@ -15630,7 +15630,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 168.91 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -15843,7 +15843,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 177.8 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -16048,7 +16048,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 31.75 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -16196,7 +16196,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Texas Instruments"
 			(at 29.21 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -16325,7 +16325,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 163.83 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -16463,7 +16463,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 242.57 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -16837,7 +16837,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay"
 			(at 336.55 149.86 90)
 			(hide yes)
 			(show_name no)
@@ -16962,7 +16962,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Vishay"
 			(at 346.71 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -17154,7 +17154,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 177.8 264.16 90)
 			(hide yes)
 			(show_name no)
@@ -17375,7 +17375,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 128.27 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -17592,7 +17592,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Murata"
 			(at 365.76 154.94 90)
 			(hide yes)
 			(show_name no)
@@ -17720,7 +17720,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 336.55 162.56 90)
 			(hide yes)
 			(show_name no)
@@ -17835,7 +17835,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 115.57 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -17983,7 +17983,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Texas Instruments"
 			(at 139.7 195.58 0)
 			(hide yes)
 			(show_name no)
@@ -18426,7 +18426,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 104.14 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -18796,7 +18796,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 20.32 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -19023,7 +19023,7 @@
 				(justify left)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 226.06 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -19160,7 +19160,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Texas Instruments"
 			(at 185.42 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -19320,7 +19320,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 31.75 207.01 0)
 			(hide yes)
 			(show_name no)
@@ -19468,7 +19468,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 298.45 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -19604,7 +19604,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 81.28 127 0)
 			(hide yes)
 			(show_name no)
@@ -19730,7 +19730,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Yageo"
 			(at 269.24 261.62 0)
 			(hide yes)
 			(show_name no)

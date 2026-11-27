@@ -40,7 +40,7 @@
 					)
 				)
 			)
-			(property "Footprint" "CONN_1733570_PXC"
+			(property "Footprint" "1733570:CONN_1733570_PXC"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3166,7 +3166,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 146.05 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -3192,6 +3192,27 @@
 		)
 		(property "Description" ""
 			(at 146.05 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3250,7 +3271,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 228.6 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -3276,6 +3297,27 @@
 		)
 		(property "Description" ""
 			(at 228.6 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3334,7 +3376,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 228.6 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3360,6 +3402,27 @@
 		)
 		(property "Description" ""
 			(at 228.6 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3494,7 +3557,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 228.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3520,6 +3583,27 @@
 		)
 		(property "Description" ""
 			(at 228.6 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3785,7 +3869,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Korean Hroparts Elec"
 			(at 27.94 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -3949,7 +4033,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Stackpole"
 			(at 140.97 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4277,7 +4361,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 242.57 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4303,6 +4387,27 @@
 		)
 		(property "Description" ""
 			(at 242.57 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4361,7 +4466,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "CONN_1733570_PXC"
+		(property "Footprint" "1733570:CONN_1733570_PXC"
 			(at 228.6 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -4387,6 +4492,27 @@
 		)
 		(property "Description" ""
 			(at 228.6 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1733570"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)		(property "Manufacturer" "Phoenix Contact"
+			(at 0 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
