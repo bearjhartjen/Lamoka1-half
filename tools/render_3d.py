@@ -17,6 +17,7 @@ Needs: kicad-cli (KiCad 9+), python3 + Pillow. ~40 s when it renders.
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -35,8 +36,10 @@ ISO = IMAGES / "lamoka1-2-render-iso.png"
 
 # --- render settings --------------------------------------------------------
 LONG_EDGE = 1080          # largest image dimension, per user request
-ISO_RATIO = (4, 3)        # iso view is 1080 x 810
 TOP_RATIO = (1, 1)        # top/bottom are 1080 x 1080 (the board is square)
+ISO_RATIO = (4, 3)        # iso view is 1080 x 810
+ZOOM_TOP = 1.0
+ZOOM_ISO = 1.0
 PRESET = "follow_plot_settings"
 QUALITY = "high"
 ROTATE_ISO = "-45,0,45"
@@ -77,6 +80,7 @@ def render(out: Path, side: str | None, rotate: str | None) -> None:
         "--preset", PRESET,
         "--use-board-stackup-colors",   # green mask + HASL pads, as fabricated
         "--background", "transparent",
+        "--zoom", str(ZOOM_TOP if side in ("top", "bottom") else ZOOM_ISO),
     ]
     if side:
         cmd += ["--side", side]
@@ -92,6 +96,12 @@ def render(out: Path, side: str | None, rotate: str | None) -> None:
             f"  stderr: {proc.stderr.strip()[-2000:]}\n"
         )
         sys.exit(1)
+
+
+def write_webp(src: Path, dst: Path) -> None:
+    """Write the WebP twin the website links to (small, fast first paint)."""
+    with Image.open(src) as im:
+        im.save(dst, "WEBP", quality=82, method=6)
 
 
 def changed(a: Path, b: Path) -> bool:
@@ -119,6 +129,65 @@ def dirty() -> list[str]:
     return [ln for ln in proc.stdout.splitlines() if ln.strip()]
 
 
+
+def prune_orphans() -> None:
+    """Delete tracked render images this script no longer produces."""
+    keep = {p.name for p in (TOP, BOTTOM, ISO)}
+    keep |= {p.with_suffix(".webp").name for p in (TOP, BOTTOM, ISO)}
+    keep.add(TOP.stem + "-440.webp")
+    proc = subprocess.run(
+        ["git", "ls-files", "--", str(IMAGES)],
+        cwd=REPO, capture_output=True, text=True,
+    )
+    for line in proc.stdout.splitlines():
+        rel = Path(line)
+        if rel.parent != IMAGES.relative_to(REPO) or "render" not in rel.name.lower():
+            continue
+        if rel.name in keep:
+            continue
+        (REPO / rel).unlink(missing_ok=True)
+        print(f"render_3d: removed stale {rel} (no longer generated)")
+
+
+def check_readme_images() -> list[str]:
+    """README must never point at an image that is not in the repo."""
+    readme = REPO / "README.md"
+    if not readme.exists():
+        return []
+    text = readme.read_text(encoding="utf-8", errors="replace")
+    refs = re.findall(r'(?:src="|\]\()\.?/?(Images/[^")\s]+)', text)
+    return [r for r in refs if not (REPO / r).exists()]
+
+
+def missing_models() -> list[str]:
+    """3D models the board refers to but cannot find on this machine.
+
+    A render with models missing silently produces a bare-board picture, so
+    refuse to write anything instead of committing a degraded image.
+    """
+    text = BOARD.read_text(encoding="utf-8", errors="replace")
+    refs = re.findall(r'\(model "([^"]+)"', text)
+    vars = {
+        "KIPRJMOD": BOARD.parent,
+        "KICAD10_3DMODEL_DIR": Path("/usr/share/kicad/3dmodels"),
+        "KICAD9_3DMODEL_DIR": Path("/usr/share/kicad/3dmodels"),
+        "KISYSMOD": Path("/usr/share/kicad/3dmodels"),
+    }
+    for env, path in vars.items():
+        if not path.exists():
+            print(f"render_3d: warning: {env} points at a missing dir: {path}")
+    missing = []
+    for ref in set(refs):
+        path = ref
+        for name, base in vars.items():
+            path = path.replace("${%s}" % name, str(base))
+        if "$" in path:            # unknown variable: cannot verify
+            missing.append(ref)
+        elif not Path(path).exists():
+            missing.append(ref)
+    return sorted(missing)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--force", action="store_true", help="re-render even if unchanged")
@@ -128,10 +197,23 @@ def main() -> int:
     if not BOARD.exists():
         sys.exit(f"render_3d: board not found: {BOARD}")
 
+    problems = check_readme_images()
+    for ref in problems:
+        sys.stderr.write(f"render_3d: README references a missing image: {ref}\n")
+
     # Fast path: nothing staged or edited that could change the pictures.
     if not args.force and not args.check and not dirty():
         print("render_3d: board and renders match the last commit, nothing to do.")
-        return 0
+        return 1 if problems else 0
+
+    missing = missing_models()
+    if missing:
+        sys.stderr.write(
+            f"render_3d: {len(missing)} 3D model(s) missing; refusing to render.\n"
+            + "".join(f"  {m}\n" for m in missing[:10])
+            + "  Rendering now would replace good images with a bare board.\n"
+        )
+        return 2
 
     with tempfile.TemporaryDirectory(prefix="lamoka1-render-") as tmp:
         tmpdir = Path(tmp)
@@ -158,7 +240,17 @@ def main() -> int:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(src), dst)
             print(f"render_3d: wrote {dst.relative_to(REPO)} ({dst.stat().st_size // 1024} KiB)")
-    return 0
+            webp = dst.with_suffix(".webp")
+            write_webp(dst, webp)
+            print(f"render_3d: wrote {webp.relative_to(REPO)} ({webp.stat().st_size // 1024} KiB)")
+        # The website's home page shows a 440 px thumbnail of the top view.
+        thumb = TOP.with_name(TOP.stem + "-440.webp")
+        with Image.open(TOP) as im:
+            im.thumbnail((440, 440), Image.LANCZOS)
+            im.save(thumb, "WEBP", quality=82, method=6)
+        print(f"render_3d: wrote {thumb.relative_to(REPO)} ({thumb.stat().st_size // 1024} KiB)")
+        prune_orphans()
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":

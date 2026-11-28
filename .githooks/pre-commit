@@ -26,7 +26,6 @@ else
     python3 "$repo/tools/render_3d.py"
 fi
 
-git add -- \
-    Images/lamoka1-2-render-top.png \
-    Images/lamoka1-2-render-bottom.png \
-    Images/lamoka1-2-render-iso.png
+# -A so a render the script deleted (stale file) is staged as a deletion.
+git add -A -- Images
+# exit status of the renderer must not be masked by git add
