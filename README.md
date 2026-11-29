@@ -21,3 +21,5 @@
 </p>
 
 ---
+
+The Lamoka1/2 is an inverter that takes 12 V DC and translates it to 120 V AC.
