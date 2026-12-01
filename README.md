@@ -1,3 +1,12 @@
+<p align="center">
+  <a href="https://github.com/bearjhartjen/Lamoka1-half">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-2-header-dark.svg">
+      <img alt="Lamoka1/2" src="Images/lamoka1-2-header-light.svg" width="682">
+    </picture>
+  </a>
+</p>
+
 <h1 align="center">
   <img
     src="Images/lamoka1-2-render-iso.png"
