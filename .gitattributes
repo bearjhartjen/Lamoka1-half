@@ -4,7 +4,8 @@
 #   - Design source (primary): KiCad schematics (*.kicad_sch = KiCad
 #     Schematic) + PCB layout (*.kicad_pcb = KiCad Layout) for the Lamoka1/2.
 #   - Firmware: PIE, the Arduino UI sketch (*.ino = C++) under SOFTWARE/.
-#   - Tooling: a small Python helper for the 3D switch model.
+#   - Tooling: the render and CI scripts under tools/, plus the fab/BOM
+#     helpers next to the board.
 #   - Docs: Markdown (excluded from language stats by default).
 #   - Generated output: fab/BOM files exported from KiCad.
 #
