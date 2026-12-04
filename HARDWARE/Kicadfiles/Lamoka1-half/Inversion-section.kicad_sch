@@ -10944,7 +10944,8 @@
 					(size 1.27 1.27)
 				)
 			)
-		)		(property "Manufacturer" "Monolithic Power Systems (MPS)"
+		)
+		(property "Manufacturer" "Monolithic Power Systems (MPS)"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

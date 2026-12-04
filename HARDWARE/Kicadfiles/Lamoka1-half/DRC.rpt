@@ -1,0 +1,49 @@
+** Drc report for Lamoka1-half.kicad_pcb **
+** Created on 2026-12-03T20:15:39 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 9 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(154.4800 mm, 103.7399 mm): Circle of J8 on F.Silkscreen
+    @(154.4247 mm, 103.7426 mm): Reference field of C4
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.6744 mm, 47.8330 mm): Rectangle on Edge.Cuts
+    @(99.5444 mm, 83.6630 mm): Segment of J3 on B.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(98.6744 mm, 47.8330 mm): Rectangle on Edge.Cuts
+    @(99.5444 mm, 93.0630 mm): Segment of J3 on B.Silkscreen
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(116.5470 mm, 125.6679 mm): Track [+BATT] on B.Cu, length 5.3425 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(159.7500 mm, 130.1600 mm): Track [/Inversion-Section/SW] on F.Cu, length 3.7300 mm
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(132.7300 mm, 122.0800 mm): Zone 'CSP' [/Inversion-Section/CSP] on F.Cu and B.Cu, priority 6
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(132.7300 mm, 122.0800 mm): Zone 'CSP' [/Inversion-Section/CSP] on F.Cu and B.Cu, priority 6
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(132.7300 mm, 122.0800 mm): Zone 'CSP' [/Inversion-Section/CSP] on F.Cu and B.Cu, priority 6
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(130.0100 mm, 84.4800 mm): Zone '1v1_1' [/Control-Section/1V1] on F.Cu and B.Cu, priority 2
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+    - Footprint doesn't match copy in library
+
+** End of Report **
