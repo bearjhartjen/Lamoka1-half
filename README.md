@@ -17,7 +17,7 @@
 </h1>
 
 <p align="center">
-  PIE v1.9 works on this board.
+  PIE v1.9 hasn't been tested on this board, though is designed for it.
   For more information on PIE, go
   <a href="SOFTWARE/README.md">here</a>.
 </p>
