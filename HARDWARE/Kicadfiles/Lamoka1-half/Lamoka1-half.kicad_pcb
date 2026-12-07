@@ -15582,7 +15582,7 @@
 			(uuid "ca2ac5a4-fd64-43db-b8f6-e8063a328694")
 		)
 		(embedded_fonts no)
-		(model "/home/bearjoshuahartjen/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Components for Lamoka1 general/INA240A2DR/3D/INA240A2DR.stp"
+		(model "${KIPRJMOD}/components/3dmodels/INA240A2DR.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18810,7 +18810,7 @@
 			(uuid "78f581d3-7f7e-44f3-831b-e1c9929c7981")
 		)
 		(embedded_fonts no)
-		(model "/home/bearjoshuahartjen/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Components for Lamoka1 general/LIB_ABM8-272-T3/ABM8-272-T3/3D/ABM8-272-T3.stp"
+		(model "${KIPRJMOD}/components/3dmodels/ABM8-272-T3.stp"
 			(offset
 				(xyz 0 0 0.2599999866)
 			)
@@ -23401,7 +23401,7 @@
 			(uuid "9a90c9bb-e971-4153-a96c-836529e2beb3")
 		)
 		(embedded_fonts no)
-		(model "/home/bearjoshuahartjen/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Components for Lamoka1 general/TMK212BBJ106KG-T/3D/TMK212BBJ106KG-T.stp"
+		(model "${KIPRJMOD}/components/3dmodels/TMK212BBJ106KG-T.stp"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -25940,7 +25940,7 @@
 			(uuid "98dad2ba-c685-4356-a022-bd12f60cd139")
 		)
 		(embedded_fonts no)
-		(model "/home/bearjoshuahartjen/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Lamoka1-DEV-board/components/3dmodels/QFN-60_L7.0-W7.0-P0.40-TL-EP3.4.step"
+		(model "${KIPRJMOD}/components/3dmodels/QFN-60_L7.0-W7.0-P0.40-TL-EP3.4.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28758,7 +28758,7 @@
 			(uuid "47f1c37a-bce1-4401-8685-6d88ed0de663")
 		)
 		(embedded_fonts no)
-		(model "/home/bearjoshuahartjen/Flamingo&Cactus/Lamoka1-NOTDISTRIBUTE/Components for Lamoka1 general/LIB_AOTA-B201610S3R3-101-T/AOTA-B201610S3R3-101-T/3D/AOTA-B201610S3R3-101-T.stp"
+		(model "${KIPRJMOD}/components/3dmodels/AOTA-B201610S3R3-101-T.stp"
 			(offset
 				(xyz 0 0 0.04999999999)
 			)
