@@ -11,6 +11,7 @@ a check fails, because a gate that exits 0 with no report is not a result.
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -34,8 +35,11 @@ def case(name: str, passed: bool, detail: str = "", seconds: float = 0.0) -> Non
 def run(cmd: list[str]) -> tuple[int, str, float]:
     started = time.monotonic()
     try:
+        # Strip AppImage vars from a parent like SourceGit: KiCad would
+        # otherwise look for its kiface libraries under that mount.
+        env = {k: v for k, v in os.environ.items() if k not in ("APPDIR", "APPIMAGE")}
         done = subprocess.run(
-            cmd, cwd=ROOT, capture_output=True, text=True, errors="replace"
+            cmd, cwd=ROOT, capture_output=True, text=True, errors="replace", env=env
         )
         output = (done.stdout or "") + (done.stderr or "")
         return done.returncode, output, time.monotonic() - started

@@ -17,7 +17,7 @@ A fork pull request never touches the laptop. Fork PRs run only the hosted `fork
 1. **ERC** — `kicad-cli sch erc --severity-all --output reports/erc.rpt`. This repo has 0 errors today, so any `; error` fails the job.
 2. **DRC** — `kicad-cli pcb drc --severity-all --refill-zones --output reports/drc.rpt`. 0 errors today; also fails on unconnected items. `--refill-zones` stops a stale zone fill from turning one real clearance into hundreds.
 3. **Schematic PDF** — re-exported to `Build/Schematic_Lamoka1-half.pdf` only when a `.kicad_sch` changed or the PDF is missing.
-4. **3D renders** — `python3 tools/render_3d.py`. The top-view gate always runs (a clean checkout does not prove the committed pictures are current) and writes all three views only when the top view really changed.
+4. **3D renders** — `python3 tools/render_3d.py`. The top-view gate always runs (a clean checkout does not prove the committed pictures are current) and writes all three views only when the top view really changed. It then renders the 60 turntable frames and assembles the light/dark rotating GIFs the README shows.
 5. **Interactive BOM** — clones InteractiveHtmlBom at a pinned commit and regenerates `HARDWARE/Kicadfiles/Lamoka1-half/BOM/ibom.html` headlessly.
 
 ## Push vs pull request
