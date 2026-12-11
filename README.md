@@ -1,33 +1,18 @@
 <p align="center">
-
-  <a href="https://github.com/bearjhartjen/Lamoka1-half">
-
-    <picture>
-
-      <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-2-header-dark.svg">
-
-      <img alt="Lamoka1/2" src="Images/lamoka1-2-header-light.svg" width="748">
-
-    </picture>
-
-  </a>
-
+<a href="https://github.com/bearjhartjen/Lamoka1-half">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-2-header-dark.svg">
+<img alt="Lamoka1/2" src="Images/lamoka1-2-header-light.svg" width="748">
+</picture>
+</a>
 </p>
 
-
-
 <p align="center">
-
-  <picture>
-
-    <source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-2-render-rotate-dark.gif">
-
-    <img alt="Lamoka1/2 rotating render" src="Images/lamoka1-2-render-rotate-light.gif" width="500">
-
-  </picture>
-
-  <br>
-
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="Images/lamoka1-2-render-rotate-dark.gif">
+<img alt="Lamoka1/2 rotating render" src="Images/lamoka1-2-render-rotate-light.gif" width="500">
+</picture>
+<br>
 </p>
 
 
